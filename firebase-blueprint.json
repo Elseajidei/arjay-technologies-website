@@ -1,0 +1,216 @@
+{
+  "entities": {
+    "EquipmentCategory": {
+      "title": "EquipmentCategory",
+      "description": "Kenyan medical equipment catalogue category managed by Engineer Wekesa.",
+      "type": "object",
+      "properties": {
+        "code": { "type": "string", "minLength": 1, "maxLength": 10 },
+        "name": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "description": { "type": "string", "minLength": 2, "maxLength": 500 },
+        "sortOrder": { "type": "number" },
+        "heroImageUrl": { "type": "string", "maxLength": 600 },
+        "createdBy": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["code", "name", "description", "sortOrder", "heroImageUrl", "createdBy", "createdAt", "updatedAt"]
+    },
+    "MedicalEquipment": {
+      "title": "MedicalEquipment",
+      "description": "Verified medical equipment listing without public pricing or unconfirmed stock claims.",
+      "type": "object",
+      "properties": {
+        "name": { "type": "string", "minLength": 2, "maxLength": 140 },
+        "manufacturer": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "modelNumber": { "type": "string", "minLength": 1, "maxLength": 80 },
+        "categoryId": { "type": "string", "minLength": 1, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "categoryName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "condition": { "type": "string", "enum": ["New", "Refurbished (Verified)", "New / Configured to Order"] },
+        "description": { "type": "string", "minLength": 5, "maxLength": 1500 },
+        "specifications": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "featured": { "type": "boolean" },
+        "availabilityNote": { "type": "string", "maxLength": 200 },
+        "createdBy": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "name",
+        "manufacturer",
+        "modelNumber",
+        "categoryId",
+        "categoryName",
+        "condition",
+        "description",
+        "specifications",
+        "imageUrl",
+        "featured",
+        "availabilityNote",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "BiomedicalService": {
+      "title": "BiomedicalService",
+      "description": "Confirmed biomedical engineering service offered by Engineer Wekesa.",
+      "type": "object",
+      "properties": {
+        "title": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "slug": { "type": "string", "minLength": 2, "maxLength": 80, "pattern": "^[a-z0-9\\-]+$" },
+        "categoryTag": { "type": "string", "minLength": 2, "maxLength": 60 },
+        "summary": { "type": "string", "minLength": 5, "maxLength": 300 },
+        "description": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "deliverables": { "type": "array" },
+        "imageUrl": { "type": "string", "maxLength": 600 },
+        "sortOrder": { "type": "number" },
+        "createdBy": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "title",
+        "slug",
+        "categoryTag",
+        "summary",
+        "description",
+        "deliverables",
+        "imageUrl",
+        "sortOrder",
+        "createdBy",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "QuotationRequest": {
+      "title": "QuotationRequest",
+      "description": "Customer quotation or biomedical service enquiry containing PII, strictly restricted to administrators.",
+      "type": "object",
+      "properties": {
+        "fullName": { "type": "string", "minLength": 2, "maxLength": 100 },
+        "institution": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "phoneNumber": { "type": "string", "minLength": 7, "maxLength": 25, "pattern": "^[0-9+\\-\\s()]{7,25}$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "enquiryType": {
+          "type": "string",
+          "enum": ["equipment_quotation", "biomedical_service", "maintenance_repair", "general_consultation"]
+        },
+        "selectedEquipment": { "type": "string", "maxLength": 160 },
+        "manufacturerAndModel": { "type": "string", "maxLength": 160 },
+        "quantity": { "type": "number" },
+        "additionalRequirements": { "type": "string", "maxLength": 2000 },
+        "status": {
+          "type": "string",
+          "enum": ["new", "reviewed", "quoted", "follow_up", "completed", "archived"]
+        },
+        "adminNotes": { "type": "string", "maxLength": 1500 },
+        "followUpDate": { "type": "string", "maxLength": 20 },
+        "createdAt": { "type": "string", "format": "date-time" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "fullName",
+        "institution",
+        "phoneNumber",
+        "email",
+        "enquiryType",
+        "selectedEquipment",
+        "manufacturerAndModel",
+        "quantity",
+        "additionalRequirements",
+        "status",
+        "adminNotes",
+        "followUpDate",
+        "createdAt",
+        "updatedAt"
+      ]
+    },
+    "WebsiteSettings": {
+      "title": "WebsiteSettings",
+      "description": "Website content, hero photography, contact details, and official social links managed by admin.",
+      "type": "object",
+      "properties": {
+        "companyName": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "tagline": { "type": "string", "minLength": 2, "maxLength": 200 },
+        "heroHeadline": { "type": "string", "minLength": 5, "maxLength": 180 },
+        "heroSubheadline": { "type": "string", "minLength": 10, "maxLength": 500 },
+        "aboutSummary": { "type": "string", "minLength": 10, "maxLength": 1500 },
+        "homeHeroImage": { "type": "string", "maxLength": 600 },
+        "catalogueHeroImage": { "type": "string", "maxLength": 600 },
+        "servicesHeroImage": { "type": "string", "maxLength": 600 },
+        "maintenanceHeroImage": { "type": "string", "maxLength": 600 },
+        "laboratoryHeroImage": { "type": "string", "maxLength": 600 },
+        "imagingHeroImage": { "type": "string", "maxLength": 600 },
+        "contactHeroImage": { "type": "string", "maxLength": 600 },
+        "whatsappNumber": { "type": "string", "minLength": 7, "maxLength": 25 },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "facebookUrl": { "type": "string", "maxLength": 300 },
+        "location": { "type": "string", "minLength": 2, "maxLength": 160 },
+        "workingHours": { "type": "string", "minLength": 2, "maxLength": 120 },
+        "updatedBy": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "updatedAt": { "type": "string", "format": "date-time" }
+      },
+      "required": [
+        "companyName",
+        "tagline",
+        "heroHeadline",
+        "heroSubheadline",
+        "aboutSummary",
+        "homeHeroImage",
+        "catalogueHeroImage",
+        "servicesHeroImage",
+        "maintenanceHeroImage",
+        "laboratoryHeroImage",
+        "imagingHeroImage",
+        "contactHeroImage",
+        "whatsappNumber",
+        "email",
+        "facebookUrl",
+        "location",
+        "workingHours",
+        "updatedBy",
+        "updatedAt"
+      ]
+    },
+    "AdminAccount": {
+      "title": "AdminAccount",
+      "description": "Authorised Engineer Wekesa Biomedical Engineering administrator allowlist.",
+      "type": "object",
+      "properties": {
+        "uid": { "type": "string", "minLength": 4, "maxLength": 128, "pattern": "^[a-zA-Z0-9_\\-]+$" },
+        "email": { "type": "string", "minLength": 5, "maxLength": 160 },
+        "role": { "type": "string", "enum": ["admin"] },
+        "createdAt": { "type": "string", "format": "date-time" }
+      },
+      "required": ["uid", "email", "role", "createdAt"]
+    }
+  },
+  "firestore": {
+    "/categories/{categoryId}": {
+      "schema": { "$ref": "#/entities/EquipmentCategory" },
+      "description": "Publicly readable medical equipment categories; admin-only write access."
+    },
+    "/equipment/{equipmentId}": {
+      "schema": { "$ref": "#/entities/MedicalEquipment" },
+      "description": "Publicly readable verified medical equipment catalogue; admin-only write access."
+    },
+    "/services/{serviceId}": {
+      "schema": { "$ref": "#/entities/BiomedicalService" },
+      "description": "Publicly readable biomedical engineering service offerings; admin-only write access."
+    },
+    "/quotations/{quotationId}": {
+      "schema": { "$ref": "#/entities/QuotationRequest" },
+      "description": "Customer quotation requests (public create with strict validation; strictly admin-only read/update/delete for PII protection)."
+    },
+    "/site_settings/{settingId}": {
+      "schema": { "$ref": "#/entities/WebsiteSettings" },
+      "description": "Publicly readable website content and contact settings; admin-only write access."
+    },
+    "/admins/{adminId}": {
+      "schema": { "$ref": "#/entities/AdminAccount" },
+      "description": "Authorised administrator allowlist records."
+    }
+  }
+}

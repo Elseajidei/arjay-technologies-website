@@ -1,0 +1,277 @@
+@import "tailwindcss";
+
+@theme {
+  --color-med-navy: #073B4C;
+  --color-med-teal: #087E8B;
+  --color-med-cyan: #35B6C8;
+  --color-med-ice: #E9F5F7;
+  --color-med-white: #FFFFFF;
+  --color-med-gold: #B9975B;
+  --color-med-gold-dark: #93743E;
+  --font-display: "Plus Jakarta Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-sans: "DM Sans", -apple-system, BlinkMacSystemFont, sans-serif;
+  --font-mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, monospace;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    color: #073B4C;
+    background-color: #FFFFFF;
+    scroll-behavior: smooth;
+    overflow-x: clip;
+  }
+
+  body {
+    background-color: #FFFFFF;
+    color: #073B4C;
+    overflow-x: clip;
+  }
+
+  h1, h2, h3, h4, .font-display {
+    font-family: var(--font-display);
+  }
+
+  .tabular-nums {
+    font-variant-numeric: tabular-nums;
+  }
+}
+
+.text-balance {
+  text-wrap: balance;
+}
+
+.no-scrollbar::-webkit-scrollbar {
+  display: none;
+}
+
+.no-scrollbar {
+  -ms-overflow-style: none;
+  scrollbar-width: none;
+}
+
+@keyframes arjayLogoIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0) scale(0.9);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0) scale(1);
+  }
+}
+
+@keyframes arjayWordmarkIn {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 10px, 0);
+    letter-spacing: 0.24em;
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+    letter-spacing: 0.12em;
+  }
+}
+
+@keyframes arjayLineSweep {
+  0% {
+    transform: scaleX(0);
+    opacity: 0;
+  }
+  100% {
+    transform: scaleX(1);
+    opacity: 1;
+  }
+}
+
+@keyframes arjaySubfade {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 8px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes arjayPulseRing {
+  0% {
+    transform: scale(0.95);
+    opacity: 0.6;
+  }
+  100% {
+    transform: scale(1.26);
+    opacity: 0;
+  }
+}
+
+/* Directional horizontal chapter transitions */
+@keyframes arjaySlideForward {
+  0% {
+    opacity: 0;
+    transform: translate3d(38px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+@keyframes arjaySlideBackward {
+  0% {
+    opacity: 0;
+    transform: translate3d(-38px, 0, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+/* Layered visual chapter curtain sweep (never blocks pointer events) */
+@keyframes arjayVeilForward {
+  0% {
+    opacity: 0.42;
+    transform: translate3d(0%, 0, 0);
+  }
+  45% {
+    opacity: 0.24;
+    transform: translate3d(-35%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(-100%, 0, 0);
+  }
+}
+
+@keyframes arjayVeilBackward {
+  0% {
+    opacity: 0.42;
+    transform: translate3d(0%, 0, 0);
+  }
+  45% {
+    opacity: 0.24;
+    transform: translate3d(35%, 0, 0);
+  }
+  100% {
+    opacity: 0;
+    transform: translate3d(100%, 0, 0);
+  }
+}
+
+/* Subtle hero image zoom & cinematic settle */
+@keyframes arjayHeroImgReveal {
+  0% {
+    opacity: 0.35;
+    transform: scale(1.07);
+  }
+  100% {
+    opacity: 1;
+    transform: scale(1);
+  }
+}
+
+/* Coordinated chapter heading & content staggers */
+@keyframes arjayChapterReveal {
+  0% {
+    opacity: 0;
+    transform: translate3d(0, 14px, 0);
+  }
+  100% {
+    opacity: 1;
+    transform: translate3d(0, 0, 0);
+  }
+}
+
+.intro-logo-enter {
+  animation: arjayLogoIn 540ms cubic-bezier(0.16, 1, 0.3, 1) both;
+}
+
+.intro-pulse-ring {
+  animation: arjayPulseRing 1.45s cubic-bezier(0.22, 1, 0.36, 1) 180ms infinite;
+}
+
+.intro-wordmark-enter {
+  animation: arjayWordmarkIn 640ms cubic-bezier(0.16, 1, 0.3, 1) 160ms both;
+}
+
+.intro-line-enter {
+  transform-origin: center;
+  animation: arjayLineSweep 560ms cubic-bezier(0.16, 1, 0.3, 1) 340ms both;
+}
+
+.intro-sub-enter {
+  animation: arjaySubfade 540ms cubic-bezier(0.16, 1, 0.3, 1) 460ms both;
+}
+
+.page-slide-forward {
+  animation: arjaySlideForward 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.page-slide-backward {
+  animation: arjaySlideBackward 440ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.chapter-veil-forward {
+  animation: arjayVeilForward 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.chapter-veil-backward {
+  animation: arjayVeilBackward 480ms cubic-bezier(0.22, 1, 0.36, 1) forwards;
+  will-change: transform, opacity;
+}
+
+.hero-img-reveal {
+  animation: arjayHeroImgReveal 950ms cubic-bezier(0.16, 1, 0.3, 1) both;
+  will-change: transform, opacity;
+}
+
+.chapter-stagger-1 {
+  animation: arjayChapterReveal 480ms cubic-bezier(0.16, 1, 0.3, 1) 60ms both;
+}
+
+.chapter-stagger-2 {
+  animation: arjayChapterReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) 130ms both;
+}
+
+.chapter-stagger-3 {
+  animation: arjayChapterReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) 200ms both;
+}
+
+.chapter-stagger-4 {
+  animation: arjayChapterReveal 520ms cubic-bezier(0.16, 1, 0.3, 1) 270ms both;
+}
+
+.section-reveal {
+  opacity: 0;
+  transform: translate3d(0, 18px, 0);
+  transition:
+    opacity 540ms cubic-bezier(0.16, 1, 0.3, 1),
+    transform 540ms cubic-bezier(0.16, 1, 0.3, 1);
+  will-change: transform, opacity;
+}
+
+.section-reveal.is-revealed {
+  opacity: 1;
+  transform: translate3d(0, 0, 0);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  .section-reveal {
+    opacity: 1 !important;
+    transform: none !important;
+  }
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}

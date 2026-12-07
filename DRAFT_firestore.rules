@@ -1,0 +1,313 @@
+rules_version = '2';
+service cloud.firestore {
+  match /databases/{database}/documents {
+    // 1. Global Safety Net (Default Deny)
+    match /{document=**} {
+      allow read, write: if false;
+    }
+
+    // 2. Hardened Global Helpers
+    function isValidId(id) {
+      return id is string && id.size() >= 1 && id.size() <= 128 && id.matches('^[a-zA-Z0-9_\\-]+$');
+    }
+
+    function incoming() {
+      return request.resource.data;
+    }
+
+    function existing() {
+      return resource.data;
+    }
+
+    function isSignedIn() {
+      return request.auth != null;
+    }
+
+    function isVerifiedUser() {
+      return isSignedIn() && request.auth.token.email_verified == true;
+    }
+
+    function isAdmin() {
+      return isVerifiedUser() && (
+        request.auth.token.email.lower() == 'jideijeevan50@gmail.com' ||
+        exists(/databases/$(database)/documents/admins/$(request.auth.uid))
+      );
+    }
+
+    function isPhoneString(val) {
+      return val is string && val.size() >= 7 && val.size() <= 25 && val.matches('^[0-9+\\-\\s()]{7,25}$');
+    }
+
+    // 3. Entity Validation Blueprints (matched strictly to firebase-blueprint.json)
+    function isValidCategory(data) {
+      return data.keys().hasAll([
+          'code', 'name', 'description', 'sortOrder', 'heroImageUrl',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'code', 'name', 'description', 'sortOrder', 'heroImageUrl',
+          'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.code is string && data.code.size() >= 1 && data.code.size() <= 10
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 100
+        && data.description is string && data.description.size() >= 2 && data.description.size() <= 500
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 999
+        && data.heroImageUrl is string && data.heroImageUrl.size() <= 600
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidEquipment(data) {
+      return data.keys().hasAll([
+          'name', 'manufacturer', 'modelNumber', 'categoryId', 'categoryName',
+          'condition', 'description', 'specifications', 'imageUrl',
+          'featured', 'availabilityNote', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'name', 'manufacturer', 'modelNumber', 'categoryId', 'categoryName',
+          'condition', 'description', 'specifications', 'imageUrl',
+          'featured', 'availabilityNote', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.name is string && data.name.size() >= 2 && data.name.size() <= 140
+        && data.manufacturer is string && data.manufacturer.size() >= 2 && data.manufacturer.size() <= 100
+        && data.modelNumber is string && data.modelNumber.size() >= 1 && data.modelNumber.size() <= 80
+        && isValidId(data.categoryId)
+        && data.categoryName is string && data.categoryName.size() >= 2 && data.categoryName.size() <= 100
+        && data.condition in ['New', 'Refurbished (Verified)', 'New / Configured to Order']
+        && data.description is string && data.description.size() >= 5 && data.description.size() <= 1500
+        && data.specifications is list && data.specifications.size() <= 20
+        && (data.specifications.size() == 0 || (data.specifications[0] is string && data.specifications[0].size() <= 200))
+        && data.imageUrl is string && data.imageUrl.size() <= 600
+        && data.featured is bool
+        && data.availabilityNote is string && data.availabilityNote.size() <= 200
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidService(data) {
+      return data.keys().hasAll([
+          'title', 'slug', 'categoryTag', 'summary', 'description',
+          'deliverables', 'imageUrl', 'sortOrder', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'title', 'slug', 'categoryTag', 'summary', 'description',
+          'deliverables', 'imageUrl', 'sortOrder', 'createdBy', 'createdAt', 'updatedAt'
+        ])
+        && data.title is string && data.title.size() >= 2 && data.title.size() <= 120
+        && data.slug is string && data.slug.size() >= 2 && data.slug.size() <= 80 && data.slug.matches('^[a-z0-9\\-]+$')
+        && data.categoryTag is string && data.categoryTag.size() >= 2 && data.categoryTag.size() <= 60
+        && data.summary is string && data.summary.size() >= 5 && data.summary.size() <= 300
+        && data.description is string && data.description.size() >= 10 && data.description.size() <= 1500
+        && data.deliverables is list && data.deliverables.size() <= 12
+        && (data.deliverables.size() == 0 || (data.deliverables[0] is string && data.deliverables[0].size() <= 200))
+        && data.imageUrl is string && data.imageUrl.size() <= 600
+        && data.sortOrder is number && data.sortOrder >= 0 && data.sortOrder <= 999
+        && isValidId(data.createdBy)
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidQuotation(data) {
+      return data.keys().hasAll([
+          'fullName', 'institution', 'phoneNumber', 'email', 'enquiryType',
+          'selectedEquipment', 'manufacturerAndModel', 'quantity',
+          'additionalRequirements', 'status', 'adminNotes', 'followUpDate',
+          'createdAt', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'fullName', 'institution', 'phoneNumber', 'email', 'enquiryType',
+          'selectedEquipment', 'manufacturerAndModel', 'quantity',
+          'additionalRequirements', 'status', 'adminNotes', 'followUpDate',
+          'createdAt', 'updatedAt'
+        ])
+        && data.fullName is string && data.fullName.size() >= 2 && data.fullName.size() <= 100
+        && data.institution is string && data.institution.size() >= 2 && data.institution.size() <= 160
+        && isPhoneString(data.phoneNumber)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.enquiryType in ['equipment_quotation', 'biomedical_service', 'maintenance_repair', 'general_consultation']
+        && data.selectedEquipment is string && data.selectedEquipment.size() <= 160
+        && data.manufacturerAndModel is string && data.manufacturerAndModel.size() <= 160
+        && data.quantity is number && data.quantity >= 1 && data.quantity <= 10000
+        && data.additionalRequirements is string && data.additionalRequirements.size() <= 2000
+        && data.status in ['new', 'reviewed', 'quoted', 'follow_up', 'completed', 'archived']
+        && data.adminNotes is string && data.adminNotes.size() <= 1500
+        && data.followUpDate is string && data.followUpDate.size() <= 20
+        && data.createdAt is timestamp
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidSiteSettings(data) {
+      return data.keys().hasAll([
+          'companyName', 'tagline', 'heroHeadline', 'heroSubheadline', 'aboutSummary',
+          'homeHeroImage', 'catalogueHeroImage', 'servicesHeroImage', 'maintenanceHeroImage',
+          'laboratoryHeroImage', 'imagingHeroImage', 'contactHeroImage',
+          'whatsappNumber', 'email', 'facebookUrl', 'location', 'workingHours',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.keys().hasOnly([
+          'companyName', 'tagline', 'heroHeadline', 'heroSubheadline', 'aboutSummary',
+          'homeHeroImage', 'catalogueHeroImage', 'servicesHeroImage', 'maintenanceHeroImage',
+          'laboratoryHeroImage', 'imagingHeroImage', 'contactHeroImage',
+          'whatsappNumber', 'email', 'facebookUrl', 'location', 'workingHours',
+          'updatedBy', 'updatedAt'
+        ])
+        && data.companyName is string && data.companyName.size() >= 2 && data.companyName.size() <= 120
+        && data.tagline is string && data.tagline.size() >= 2 && data.tagline.size() <= 200
+        && data.heroHeadline is string && data.heroHeadline.size() >= 5 && data.heroHeadline.size() <= 180
+        && data.heroSubheadline is string && data.heroSubheadline.size() >= 10 && data.heroSubheadline.size() <= 500
+        && data.aboutSummary is string && data.aboutSummary.size() >= 10 && data.aboutSummary.size() <= 1500
+        && data.homeHeroImage is string && data.homeHeroImage.size() <= 600
+        && data.catalogueHeroImage is string && data.catalogueHeroImage.size() <= 600
+        && data.servicesHeroImage is string && data.servicesHeroImage.size() <= 600
+        && data.maintenanceHeroImage is string && data.maintenanceHeroImage.size() <= 600
+        && data.laboratoryHeroImage is string && data.laboratoryHeroImage.size() <= 600
+        && data.imagingHeroImage is string && data.imagingHeroImage.size() <= 600
+        && data.contactHeroImage is string && data.contactHeroImage.size() <= 600
+        && isPhoneString(data.whatsappNumber)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.facebookUrl is string && data.facebookUrl.size() <= 300
+        && data.location is string && data.location.size() >= 2 && data.location.size() <= 160
+        && data.workingHours is string && data.workingHours.size() >= 2 && data.workingHours.size() <= 120
+        && isValidId(data.updatedBy)
+        && data.updatedAt is timestamp;
+    }
+
+    function isValidAdminAccount(data) {
+      return data.keys().hasAll(['uid', 'email', 'role', 'createdAt'])
+        && data.keys().hasOnly(['uid', 'email', 'role', 'createdAt'])
+        && isValidId(data.uid)
+        && data.email is string && data.email.size() >= 5 && data.email.size() <= 160
+        && data.role == 'admin'
+        && data.createdAt is timestamp;
+    }
+
+    // 4. Collection Rules
+
+    // Equipment Categories (publicly readable storefront taxonomy; admin-only write)
+    match /categories/{categoryId} {
+      allow get: if isValidId(categoryId);
+      allow list: if existing().name is string;
+      allow create: if isAdmin()
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(categoryId)
+        && isValidCategory(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'code', 'name', 'description', 'sortOrder', 'heroImageUrl', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(categoryId);
+    }
+
+    // Verified Medical Equipment Catalogue (publicly readable; admin-only write)
+    match /equipment/{equipmentId} {
+      allow get: if isValidId(equipmentId);
+      allow list: if existing().name is string;
+      allow create: if isAdmin()
+        && isValidId(equipmentId)
+        && isValidEquipment(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time
+        && (
+          exists(/databases/$(database)/documents/categories/$(incoming().categoryId)) ||
+          existsAfter(/databases/$(database)/documents/categories/$(incoming().categoryId))
+        );
+      allow update: if isAdmin()
+        && isValidId(equipmentId)
+        && isValidEquipment(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && exists(/databases/$(database)/documents/categories/$(incoming().categoryId))
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'name', 'manufacturer', 'modelNumber', 'categoryId', 'categoryName',
+          'condition', 'description', 'specifications', 'imageUrl',
+          'featured', 'availabilityNote', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(equipmentId);
+    }
+
+    // Biomedical Services (publicly readable; admin-only write)
+    match /services/{serviceId} {
+      allow get: if isValidId(serviceId);
+      allow list: if existing().title is string;
+      allow create: if isAdmin()
+        && isValidId(serviceId)
+        && isValidService(incoming())
+        && incoming().createdBy == request.auth.uid
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(serviceId)
+        && isValidService(incoming())
+        && incoming().createdBy == existing().createdBy
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'title', 'slug', 'categoryTag', 'summary', 'description',
+          'deliverables', 'imageUrl', 'sortOrder', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(serviceId);
+    }
+
+    // Quotation Requests (public create with strict validation; strictly admin-only read/update/delete for PII isolation)
+    match /quotations/{quotationId} {
+      allow get: if isAdmin() && isValidId(quotationId);
+      allow list: if isAdmin() && existing().status is string;
+      allow create: if isValidId(quotationId)
+        && isValidQuotation(incoming())
+        && incoming().status == 'new'
+        && incoming().adminNotes == ''
+        && incoming().followUpDate == ''
+        && incoming().createdAt == request.time
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && isValidId(quotationId)
+        && isValidQuotation(incoming())
+        && incoming().createdAt == existing().createdAt
+        && incoming().updatedAt == request.time
+        && incoming().diff(existing()).affectedKeys().hasOnly([
+          'status', 'adminNotes', 'followUpDate', 'updatedAt'
+        ]);
+      allow delete: if isAdmin() && isValidId(quotationId);
+    }
+
+    // Website Settings (publicly readable; admin-only write)
+    match /site_settings/{settingId} {
+      allow get: if settingId == 'main';
+      allow list: if existing().companyName is string;
+      allow create: if isAdmin()
+        && settingId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+      allow update: if isAdmin()
+        && settingId == 'main'
+        && isValidSiteSettings(incoming())
+        && incoming().updatedBy == request.auth.uid
+        && incoming().updatedAt == request.time;
+    }
+
+    // Authorised Admins Allowlist
+    match /admins/{adminId} {
+      allow get: if isVerifiedUser() && isValidId(adminId) && (request.auth.uid == adminId || request.auth.token.email.lower() == 'jideijeevan50@gmail.com');
+      allow list: if isVerifiedUser() && request.auth.token.email.lower() == 'jideijeevan50@gmail.com' && existing().uid is string;
+      allow create: if isVerifiedUser()
+        && request.auth.token.email.lower() == 'jideijeevan50@gmail.com'
+        && isValidId(adminId)
+        && isValidAdminAccount(incoming())
+        && incoming().uid == adminId
+        && incoming().createdAt == request.time;
+      allow delete: if isVerifiedUser() && request.auth.token.email.lower() == 'jideijeevan50@gmail.com' && isValidId(adminId);
+    }
+  }
+}

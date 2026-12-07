@@ -1,0 +1,6 @@
+{
+  "name": "Engineer Wekesa – Biomedical Engineering",
+  "description": "Medical equipment catalogue, biomedical engineering services, preventive maintenance, and hospital quotation portal for Kenyan healthcare institutions.",
+  "requestFramePermissions": [],
+  "majorCapabilities": ["MAJOR_CAPABILITY_SERVER_SIDE_GEMINI_API"]
+}

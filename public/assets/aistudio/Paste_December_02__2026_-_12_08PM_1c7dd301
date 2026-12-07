@@ -1,0 +1,1396 @@
+DIASPORA NITUME
+
+COMPLETE MASTER GOOGLE AI STUDIO BUILD PROMPT
+
+PROJECT OBJECTIVE
+
+Build a complete, premium, secure and fully functional diaspora errand and service-management platform called DIASPORA NITUME.
+
+The platform connects Kenyans living abroad with a professional team operating in Kenya.
+
+Customers abroad should be able to book services, request assistance, submit photographs and documents securely, communicate with the company, make payments, track assignments and receive verified reports from workers in Kenya.
+
+The company must operate through an organized team structure consisting of:
+
+CEO → MANAGERS → SUPERVISORS → FIELD WORKERS.
+
+A separate sales boss role must also be available within the management and reporting system.
+
+This must be a real operational platform, not a static website, design mockup or demonstration.
+
+All major buttons, forms, dashboards, booking workflows, reporting features, payment records, notifications and administrative controls must work.
+
+1. BUSINESS INFORMATION AND CONTACT DETAILS
+
+Business name: DIASPORA NITUME.
+
+Business type: Diaspora errand, assistance, field operations and service execution platform.
+
+Country of operation: Kenya.
+
+Service coverage: All counties in Kenya, subject to operational availability.
+
+Operations: Team-managed.
+
+Booking channel: Website only.
+
+Currency: Kenyan Shillings (KES).
+
+Primary language: English.
+
+Additional language: Kiswahili.
+
+CUSTOMER WHATSAPP:
+0785859358
+
+International WhatsApp link:
+https://wa.me/254785859358
+
+M-PESA POCHI LA BIASHARA:
+0741342508
+
+WORKER EMERGENCY AND WHATSAPP SUPPORT:
+0785859358
+
+IMPORTANT NUMBER SEPARATION:
+
+- 0741342508 is exclusively the business Pochi payment number.
+- 0785859358 is the customer WhatsApp contact.
+- 0785859358 is also the worker emergency and WhatsApp support number.
+
+Do not interchange these numbers.
+
+2. NO EXTERNAL THIRD-PARTY APIs
+
+This is a mandatory technical requirement.
+
+Do not integrate external third-party APIs.
+
+Do not use:
+
+- External payment gateway APIs.
+- WhatsApp Business API.
+- External GPS tracking APIs.
+- Third-party AI service APIs.
+- External mapping service APIs.
+- External SMS gateway APIs.
+- External job-management APIs.
+- External document-processing APIs.
+
+Use Google AI Studio and its built-in Gemini capabilities where available.
+
+Use the platform's own backend, database and authentication functionality.
+
+Use native browser and device capabilities where possible.
+
+The website must not pretend that an unavailable integration is functional.
+
+Manual M-Pesa payment verification is required.
+
+WhatsApp communication must work through ordinary WhatsApp links and the user's own WhatsApp application, not through an API.
+
+For Google administrator sign-in, use the supported Google authentication mechanism available in the chosen hosting environment, with server-side authorization. Do not grant access merely because someone has a Google account.
+
+If a requested capability cannot be implemented without an external API or unsupported integration, explain the limitation and provide a functional alternative without secretly introducing an API.
+
+3. BRANDING AND WEBSITE DESIGN
+
+Create a premium, elegant, international-standard 2027 website.
+
+The design must communicate trust, security, professionalism, convenience and accountability.
+
+COLOUR PALETTE:
+
+- Midnight Navy: #142138
+- Royal Gold: #B58E47
+- Ivory Stone: #E6D7C5
+- White: #FFFFFF
+
+Design requirements:
+
+- Premium typography.
+- Elegant navigation.
+- Beautiful service photographs.
+- Professional illustrations.
+- Modern service cards.
+- Smooth transitions.
+- Subtle animations.
+- Clean dashboards.
+- Attractive booking forms.
+- Professional icons.
+- Responsive mobile layouts.
+- Desktop and tablet compatibility.
+- Excellent readability.
+- Consistent branding.
+
+Avoid generic templates, overcrowded pages and excessive animations.
+
+4. HOMEPAGE
+
+Create a beautiful homepage with the headline:
+
+"YOU ARE ABROAD. WE ARE YOUR TEAM IN KENYA."
+
+Supporting message:
+
+"From everyday errands to important tasks, DIASPORA NITUME helps you get things done in Kenya while you are away."
+
+Prominent buttons:
+
+- BOOK A SERVICE
+- EXPLORE OUR SERVICES
+- TRACK MY BOOKING
+- ASK NITUME AI
+- CHAT WITH OUR TEAM
+
+Homepage sections:
+
+1. Hero section.
+2. About DIASPORA NITUME.
+3. Our services.
+4. How the platform works.
+5. Booking packages.
+6. Why customers trust us.
+7. How payments work.
+8. Our Kenya coverage.
+9. Customer testimonials.
+10. Frequently asked questions.
+11. Contact information.
+12. Footer and legal information.
+
+Do not invent customer testimonials, customer numbers, achievements or company statistics.
+
+5. SERVICE CATALOGUE AND DETAILED SERVICE EXPLANATIONS
+
+Create a comprehensive service catalogue managed by the administrator.
+
+Every service must have its own detailed page.
+
+When a customer selects a service, explain exactly what the service involves.
+
+Each service page must include:
+
+1. Service name.
+2. Service description.
+3. What the service means.
+4. What DIASPORA NITUME will do.
+5. What is included.
+6. What is not included.
+7. Customer responsibilities.
+8. Required information.
+9. Whether photographs are required.
+10. Whether supporting documents are required.
+11. Estimated completion time.
+12. Pricing or quotation procedure.
+13. Possible additional costs.
+14. Service limitations.
+15. Terms and conditions.
+16. How the customer receives updates.
+17. How the customer receives the final report.
+
+Allow customers to request services not already listed.
+
+Special requests must be reviewed before acceptance.
+
+Do not automatically promise services that the team cannot provide.
+
+ADMINISTRATOR SERVICE MANAGEMENT:
+
+- Create services.
+- Edit services.
+- Delete services.
+- Activate services.
+- Deactivate services.
+- Add photographs.
+- Change service descriptions.
+- Set prices.
+- Set quotation requirements.
+- Set service conditions.
+- Manage service availability.
+- Define required documents.
+- Manage service categories.
+
+All service descriptions must be editable without changing the website source code.
+
+6. BOOKING PACKAGES AND CAPACITY MANAGEMENT
+
+Create three independent booking categories:
+
+DAILY PACKAGE
+
+Proposed price: KSh 2,000.
+
+Maximum capacity: 50 bookings per day.
+
+WEEKLY PACKAGE
+
+Proposed price: KSh 14,000.
+
+Maximum capacity: 50 bookings per week.
+
+MONTHLY PACKAGE
+
+Proposed price: KSh 60,000.
+
+Maximum capacity: 50 bookings per month.
+
+The administrator must be able to change prices and capacities.
+
+IMPORTANT CAPACITY RULES:
+
+- Daily bookings have a separate capacity of 50.
+- Weekly bookings have a separate capacity of 50.
+- Monthly bookings have a separate capacity of 50.
+- Never combine the capacities.
+- Reaching the daily limit must not close weekly or monthly bookings.
+- Reaching the weekly limit must not close daily or monthly bookings.
+- Reaching the monthly limit must not affect the other categories.
+- Display remaining capacity.
+- Update capacity immediately after confirmed booking allocation.
+- Prevent simultaneous bookings from exceeding available capacity.
+- Release reservations when payment expires or a booking is cancelled according to configured rules.
+- Preserve historical booking records.
+
+Allow the administrator to configure booking periods, dates, opening and closing times.
+
+Do not reset capacity by deleting historical information.
+
+7. CUSTOMER BOOKING PROCESS
+
+Customers must be able to submit bookings through the website.
+
+Do not force account registration before a customer can begin booking.
+
+Provide an option to create an account or continue with a guest booking.
+
+STEP 1: SELECT PACKAGE
+
+Customer selects daily, weekly or monthly.
+
+Show:
+
+- Package name.
+- Price.
+- Booking period.
+- Available capacity.
+- Terms.
+
+STEP 2: SELECT SERVICE
+
+Display available services and their detailed explanations.
+
+STEP 3: CUSTOMER INFORMATION
+
+Collect:
+
+- Full name.
+- Country of residence.
+- International phone number.
+- Email address.
+- WhatsApp number.
+- Recipient name in Kenya where applicable.
+- Recipient phone number.
+- County.
+- Town.
+- Estate or neighbourhood.
+- Exact address.
+- Building or property name.
+- Landmark.
+- Additional instructions.
+
+STEP 4: SERVICE DATE AND TIME
+
+Allow customers to select:
+
+- Preferred date.
+- Exact appointment time.
+- Alternative date.
+- Alternative time.
+
+Prevent selection of unavailable dates and time slots.
+
+STEP 5: SERVICE DESCRIPTION
+
+Provide a large text field for the customer to describe the request.
+
+STEP 6: PHOTOGRAPH AND DOCUMENT SUBMISSION
+
+Provide a secure upload facility for relevant images and documents.
+
+STEP 7: LOCATION
+
+Request customer device location permission.
+
+Allow the customer to provide a map pin or manually enter an address.
+
+STEP 8: REVIEW
+
+Display the full booking summary.
+
+STEP 9: PAYMENT
+
+Display the M-Pesa Pochi payment instructions.
+
+STEP 10: PAYMENT SUBMISSION
+
+Customer submits the M-Pesa transaction code.
+
+STEP 11: BOOKING CONFIRMATION
+
+The team verifies payment and confirms availability.
+
+Generate a unique booking reference.
+
+8. M-PESA PAYMENT SYSTEM
+
+Payment method: M-Pesa Pochi la Biashara.
+
+Business payment number: 0741342508.
+
+Display the business payment number only when the customer reaches the payment stage.
+
+Include:
+
+- Copy payment number.
+- Exact amount payable.
+- Payment instructions.
+- Transaction code submission.
+- Booking reference.
+- Payment date and time.
+- Payment status.
+
+Require customers to enter their M-Pesa transaction code.
+
+ADMINISTRATOR PAYMENT VERIFICATION:
+
+The administrator must be able to:
+
+- View submitted transaction codes.
+- Search transactions.
+- Verify payments manually.
+- Approve payments.
+- Reject payments.
+- Record rejection reasons.
+- Prevent duplicate transaction codes.
+- View payment history.
+- Record refunds where applicable.
+
+Payment statuses:
+
+1. Awaiting Payment.
+2. Payment Submitted.
+3. Verification Pending.
+4. Payment Verified.
+5. Payment Rejected.
+6. Refunded.
+
+Never mark a payment as successful merely because a customer submits a transaction code.
+
+Never automatically approve an unverified payment.
+
+9. CUSTOMER WHATSAPP SYSTEM
+
+Customer WhatsApp number: 0785859358.
+
+Link: https://wa.me/254785859358
+
+Create prominent WhatsApp buttons on:
+
+- Homepage.
+- Service pages.
+- Booking pages.
+- Payment pages.
+- Confirmation pages.
+- Tracking pages.
+- Contact pages.
+
+Buttons must open the customer's WhatsApp application.
+
+Allow customers to:
+
+- Ask questions.
+- Request clarification.
+- Discuss their booking.
+- Communicate with the company.
+- Initiate WhatsApp calls using available WhatsApp features.
+
+Provide prefilled messages containing booking references where appropriate.
+
+IMPORTANT:
+
+CUSTOMERS MUST NOT SEND FILES THROUGH THE COMPANY WHATSAPP.
+
+Do not instruct customers to submit photographs, children's images, identity documents or other files through WhatsApp.
+
+Direct all customer file submissions to the secure website upload system.
+
+WhatsApp is for ordinary communication and calls only.
+
+10. NITUME AI ASSISTANT
+
+Build an intelligent assistant called:
+
+NITUME AI ASSISTANT.
+
+The assistant must be accessible throughout the website.
+
+Use built-in Gemini capabilities where supported, without external third-party AI APIs.
+
+The assistant must be able to:
+
+- Explain every service.
+- Explain service conditions.
+- Explain prices.
+- Explain booking packages.
+- Explain payment procedures.
+- Explain how to upload photographs.
+- Explain how to track bookings.
+- Help customers select the right service.
+- Answer frequently asked questions.
+- Explain what information is required.
+- Direct customers to the appropriate service page.
+- Direct customers to booking.
+- Direct customers to payment.
+- Direct customers to secure uploads.
+- Direct customers to WhatsApp.
+- Explain service limitations.
+- Refer complex requests to the human team.
+
+Support English and Kiswahili.
+
+AI MUST NOT:
+
+- Invent services.
+- Invent prices.
+- Promise unavailable services.
+- Confirm payments.
+- Approve bookings.
+- Fabricate GPS information.
+- Claim that files have been scanned when they have not.
+- Replace human review for sensitive requests.
+
+Create an AI knowledge-management section for administrators to update the assistant's information.
+
+11. CUSTOMER AND WORKER SECURE FILE UPLOAD SYSTEM
+
+Create a dedicated secure upload facility.
+
+CUSTOMER UPLOADS:
+
+Customers may submit:
+
+- Photographs of destinations.
+- Photographs of properties.
+- Photographs of requested items.
+- Photographs relevant to inspections.
+- Child-related service photographs where appropriate consent and authorization exist.
+- Supporting documents.
+- Other service-related images.
+
+WORKER UPLOADS:
+
+Workers may submit:
+
+- Field photographs.
+- Videos where supported.
+- Service reports.
+- Supporting documents.
+- Receipts.
+- Completion evidence.
+- Other relevant job documents.
+
+SUPERVISORS AND MANAGERS:
+
+Authorized supervisors and managers may submit additional reports and supporting documents.
+
+MANDATORY FILE SECURITY:
+
+Every file upload and every file download must undergo security scanning.
+
+This requirement applies to customers, workers, supervisors, managers, administrators and other authorized users.
+
+Required workflow:
+
+1. Receive file.
+2. Place file in quarantine.
+3. Scan for malware.
+4. Do not open, preview, process or share while scanning.
+5. Release only files confirmed clean.
+6. Reject and securely isolate or delete infected files.
+7. Record scan results.
+8. Scan again before file downloads.
+9. Block access when scanning fails or cannot be completed.
+
+Never falsely claim a file is safe.
+
+If secure scanning cannot be implemented, keep the file unavailable until an approved scanning mechanism exists.
+
+12. CHILD-RELATED SERVICE PRIVACY
+
+Some customers may request assistance involving children in Kenya.
+
+Where appropriate, allow authorized customers or guardians to submit relevant photographs securely.
+
+Requirements:
+
+- Confirm appropriate authority and consent.
+- Explain why photographs are required.
+- Restrict access to specifically authorized staff.
+- Never publish children's images publicly.
+- Never use children's images for advertising.
+- Never use children's images for AI training.
+- Restrict unnecessary downloading.
+- Maintain access logs.
+- Apply secure retention and deletion policies.
+- Do not expose sensitive images to the sales boss or unrelated staff by default.
+
+Treat child-related records as highly confidential.
+
+13. CUSTOMER BOOKING TRACKING
+
+Create a tracking page.
+
+Customers enter their booking reference and a matching phone number or email.
+
+Display:
+
+- Booking reference.
+- Service.
+- Package.
+- Payment status.
+- Booking status.
+- Assigned worker where appropriate.
+- Scheduled date and time.
+- Job progress.
+- Verified reports.
+- Photographs.
+- Supporting documents.
+- Supervisor review status.
+- Completion status.
+
+Booking statuses:
+
+1. Booking Received.
+2. Awaiting Payment.
+3. Payment Verification.
+4. Payment Confirmed.
+5. Booking Approved.
+6. Worker Assigned.
+7. On the Way.
+8. Arrived at Destination.
+9. Work in Progress.
+10. Awaiting Customer Information.
+11. Clarification Requested.
+12. Under Review.
+13. Verified.
+14. Approved.
+15. Completed.
+16. Cancelled.
+17. Rejected.
+
+Protect customer records against unauthorized access.
+
+14. EXACT LOCATION AND GPS VERIFICATION
+
+Create a core module called:
+
+NITUME LIVE LOCATION & FIELD VERIFICATION.
+
+Use native browser and device geolocation capabilities.
+
+Do not use external GPS APIs.
+
+CUSTOMER LOCATION:
+
+Request location permission during booking.
+
+Capture where available:
+
+- GPS coordinates.
+- County.
+- Town.
+- Estate.
+- Service address.
+- Location accuracy.
+- Capture date and time.
+- Customer-provided map pin.
+
+Compare the captured location with the address entered.
+
+Flag major discrepancies for review.
+
+Allow manual address entry when GPS is unavailable, but clearly label the location unverified.
+
+WORKER LOCATION:
+
+Location permission is mandatory for normal location-dependent field assignments.
+
+Workers must enable GPS before:
+
+- Accepting a field assignment.
+- Starting an assignment.
+- Recording departure.
+- Recording arrival.
+- Submitting a field report.
+- Submitting a completion report.
+
+Record:
+
+- Latitude and longitude.
+- GPS accuracy.
+- Timestamp.
+- Worker identity.
+- Booking reference.
+- Assigned destination.
+
+Do not allow workers to manually type GPS coordinates as verified proof.
+
+15. EXACT DESTINATION AND APPOINTMENT TIME COMPLIANCE
+
+Every assignment must have an exact destination and a specific scheduled time.
+
+Each job assignment must include:
+
+- Customer name.
+- Booking reference.
+- Worker name.
+- Service description.
+- Exact destination address.
+- GPS coordinates or verified map pin.
+- County.
+- Town.
+- Estate.
+- Building or property.
+- Date.
+- Exact scheduled arrival time.
+- Expected completion time.
+- Special instructions.
+- Customer contact information.
+
+WORKER VERIFICATION:
+
+1. Capture departure location.
+2. Record departure time.
+3. Verify arrival against assigned destination.
+4. Record actual arrival time.
+5. Compare arrival with scheduled time.
+6. Flag late arrivals.
+7. Capture location during progress reports.
+8. Verify location during completion reporting.
+9. Record completion time.
+
+Workers must not change an assigned destination or scheduled appointment without authorization.
+
+The system must distinguish between:
+
+- On time.
+- Early.
+- Late.
+- Location mismatch.
+- GPS unavailable.
+- Arrival not verified.
+
+GPS proximity is evidence of presence, not absolute proof that the service was performed.
+
+Do not claim continuous background tracking from a normal website.
+
+Limit location collection to authorized work assignments, inform workers and protect location histories.
+
+Provide an audited administrator exception process for genuine GPS failures.
+
+16. WORKER REPORT SUBMISSION
+
+Create a dedicated field-worker reporting dashboard.
+
+Every worker must be able to submit:
+
+- Job progress.
+- Arrival reports.
+- Departure reports.
+- Photographs.
+- Videos where supported.
+- Documents.
+- Receipts.
+- Customer feedback.
+- Problems encountered.
+- Completion reports.
+
+Each report must include:
+
+- Worker identity.
+- Booking reference.
+- Customer identity.
+- Service.
+- Assigned destination.
+- GPS verification.
+- Date.
+- Time.
+- Report description.
+- Supporting files.
+- Submission status.
+
+Every report must be securely linked to the correct booking.
+
+17. CENTRALIZED MULTI-LEVEL REPORTING SYSTEM
+
+This is a mandatory feature.
+
+Every worker-submitted report must appear in the appropriate authorized dashboards.
+
+The same central report record must be available to:
+
+1. Customer dashboard.
+2. Assigned supervisor dashboard.
+3. Responsible manager dashboard.
+4. Sales boss dashboard.
+5. CEO dashboard.
+
+Do not create disconnected report copies.
+
+Maintain one central report with controlled permissions.
+
+CUSTOMER:
+
+Can view relevant reports, photographs, documents, updates and responses concerning their own booking.
+
+SUPERVISOR:
+
+Can review reports from assigned workers, ask questions, request evidence and verify field activities.
+
+MANAGER:
+
+Can monitor supervisor reviews, inspect reports and approve or escalate within assigned authority.
+
+SALES BOSS:
+
+Can review relevant customer, service, booking and sales information.
+
+Sensitive documents, children's photographs and unrelated private records must remain permission-controlled.
+
+CEO:
+
+Has overall organizational oversight and access according to the highest authorized role.
+
+REPORT VERIFICATION STATUSES:
+
+- Submitted.
+- Scanning.
+- Under Review.
+- Clarification Requested.
+- Verified.
+- Approved.
+- Rejected.
+- Completed.
+
+A report must not automatically become verified just because it has been published to multiple dashboards.
+
+All dashboards must display synchronized statuses.
+
+18. QUESTIONS, CALLS AND COMMUNICATION
+
+Every authorized stakeholder must have the ability to:
+
+- Ask questions about a report.
+- Request clarification.
+- Request additional photographs.
+- Request missing documents.
+- Add comments.
+- Communicate with the worker.
+- Escalate an issue.
+- Record decisions.
+- Review responses.
+
+Provide internal messaging.
+
+Provide phone calling shortcuts using native device capabilities.
+
+Provide WhatsApp calling links where appropriate.
+
+Record important communication, review and decision history in the relevant booking.
+
+Do not claim that calls or messages have been completed automatically unless the underlying feature supports it.
+
+19. COMPANY ORGANIZATIONAL STRUCTURE
+
+Implement the following hierarchy:
+
+CEO → MANAGERS → SUPERVISORS → FIELD WORKERS.
+
+Create a separate SALES BOSS role with appropriate reporting and sales permissions.
+
+Every employee must have an assigned role and reporting relationship.
+
+FIELD WORKERS
+
+Every worker account must display:
+
+- Full name.
+- Profile photograph.
+- Worker ID.
+- Phone number.
+- Assigned supervisor's full name.
+- Supervisor's phone number.
+- Assigned manager.
+- Assigned jobs.
+- Scheduled appointments.
+- Reporting history.
+- GPS status.
+- Attendance and punctuality.
+- Performance history.
+
+Workers must be able to contact their supervisor directly.
+
+Workers cannot independently change their supervisor or organizational role.
+
+SUPERVISORS
+
+Every supervisor must have:
+
+- Supervisor ID.
+- Full name.
+- Phone number.
+- Assigned manager's name.
+- Manager's phone number.
+- Assigned workers.
+- Worker assignments.
+- Worker location verification.
+- Attendance information.
+- Submitted reports.
+- Pending issues.
+- Performance records.
+
+Supervisors must monitor their workers and escalate problems to managers.
+
+MANAGERS
+
+Managers must:
+
+- Supervise multiple supervisors.
+- Monitor workers under their supervision.
+- Monitor job progress.
+- Review operational reports.
+- Review complaints.
+- Handle escalations.
+- Monitor attendance.
+- Monitor service quality.
+- Reassign workers where authorized.
+- Submit management reports to the CEO.
+
+SALES BOSS
+
+Create a dedicated sales boss dashboard.
+
+The sales boss must be able to:
+
+- View customer enquiries.
+- Monitor customer bookings.
+- Review relevant service records.
+- Monitor sales activity.
+- Track sales performance.
+- Review authorized customer reports.
+- Communicate with management.
+- Submit sales reports.
+
+Do not automatically grant unrestricted access to sensitive worker or child-related records.
+
+CEO
+
+The CEO is the highest company authority.
+
+The CEO dashboard must show:
+
+- Managers.
+- Supervisors.
+- Workers.
+- Sales boss.
+- Customers.
+- Bookings.
+- Payments.
+- Job assignments.
+- Field reports.
+- Location verification.
+- Staff performance.
+- Customer complaints.
+- Incidents.
+- Revenue summaries.
+- Operational performance.
+
+The CEO must have authority to manage organizational relationships and roles.
+
+20. STAFF COMMUNICATION AND ESCALATION
+
+The communication hierarchy must be:
+
+Worker → Supervisor → Manager → CEO.
+
+Workers contact their supervisor first.
+
+Supervisors escalate unresolved issues to managers.
+
+Managers escalate major issues to the CEO.
+
+Create an internal communication and escalation system.
+
+Every escalation must have:
+
+- Reference number.
+- Reporting person.
+- Assigned recipient.
+- Description.
+- Date and time.
+- Priority.
+- Supporting evidence.
+- Response.
+- Resolution.
+- Closure status.
+
+Provide notifications when an escalation is submitted or updated.
+
+21. WORKER EMERGENCY AND FIELD SUPPORT
+
+Worker support number: 0785859358.
+
+Create a prominent WORKER EMERGENCY SUPPORT section in every worker account.
+
+Include a direct telephone calling button.
+
+The button must open the phone dialler with 0785859358.
+
+Workers must be able to call this number when:
+
+- They cannot find the destination.
+- A customer is unavailable.
+- They encounter an emergency.
+- They experience a safety concern.
+- They encounter unexpected expenses.
+- They cannot complete the assigned job.
+- GPS is not working.
+- They experience technical difficulties.
+- They need urgent assistance.
+
+The worker must be able to contact support even when the website experiences technical problems.
+
+22. WORKER WHATSAPP FILE REPORTING
+
+Worker WhatsApp support number: 0785859358.
+
+Create a button called:
+
+SEND FIELD EVIDENCE THROUGH MY WHATSAPP.
+
+This button must open WhatsApp using the worker's own WhatsApp account and direct the communication to 0785859358.
+
+Workers may send:
+
+- Photographs.
+- Videos.
+- Documents.
+- Receipts.
+- Screenshots.
+- Field evidence.
+- Explanations of difficulties.
+
+This is specifically for workers.
+
+It is separate from the customer WhatsApp restriction.
+
+Customers must not be instructed to send files through WhatsApp.
+
+IMPORTANT:
+
+Do not use WhatsApp API.
+
+The worker uses their own WhatsApp application to manually attach and send the files.
+
+WhatsApp attachments must not be claimed to have been imported into the website automatically.
+
+Also provide an internal secure incident-report form so workers can submit evidence directly through the website.
+
+Website-uploaded files must undergo mandatory malware scanning.
+
+23. WORKER INCIDENT REPORTING
+
+Create a secure incident-reporting form.
+
+Workers can report:
+
+- Safety emergencies.
+- Customer unavailability.
+- Incorrect addresses.
+- Unexpected expenses.
+- Service delays.
+- Additional requirements.
+- GPS problems.
+- Technical issues.
+- Customer complaints.
+- Incomplete assignments.
+
+Each incident must include:
+
+- Worker identity.
+- Booking reference.
+- Supervisor.
+- Description.
+- GPS coordinates where available.
+- Date and time.
+- Supporting files.
+- Priority level.
+
+Notify the assigned supervisor.
+
+Allow escalation to manager and CEO.
+
+Maintain incident resolution history.
+
+24. ADMINISTRATOR DASHBOARD
+
+Create a secure administrative dashboard.
+
+The administrator must be able to manage:
+
+- Customers.
+- Bookings.
+- Services.
+- Packages.
+- Prices.
+- Capacity.
+- Payments.
+- Workers.
+- Supervisors.
+- Managers.
+- Sales boss.
+- CEO-level organizational records.
+- Job assignments.
+- Reports.
+- Location verification.
+- Incidents.
+- Notifications.
+- AI knowledge.
+- Security logs.
+- File retention.
+
+Provide a dashboard overview showing:
+
+- Total customers.
+- Total bookings.
+- Daily bookings.
+- Weekly bookings.
+- Monthly bookings.
+- Pending payments.
+- Verified payments.
+- Active workers.
+- Active supervisors.
+- Active managers.
+- Pending assignments.
+- Completed assignments.
+- Open incidents.
+- Outstanding reports.
+- Revenue summaries.
+
+25. ADMINISTRATOR GMAIL LOGIN
+
+The administrator dashboard must have a secure Google Sign-In option.
+
+Only the explicitly approved Gmail address must have administrator access.
+
+Approved administrator Gmail:
+
+[INSERT THE OWNER'S APPROVED GMAIL ADDRESS]
+
+Requirements:
+
+- Google Sign-In.
+- Server-side identity verification.
+- Explicit email allowlisting.
+- Role-based authorization.
+- Secure sessions.
+- Logout.
+- Protection of administrative routes.
+- Audit logging.
+- No automatic administrator access for ordinary Google accounts.
+
+Do not grant administrator privileges merely because a user has a Gmail account.
+
+Keep the approved administrator identity configurable through secure server-side settings.
+
+26. NOTIFICATIONS
+
+Create an internal notification system.
+
+Notify relevant users when:
+
+- A booking is received.
+- Payment is submitted.
+- Payment is verified.
+- Booking is approved.
+- Worker is assigned.
+- Appointment is approaching.
+- Worker departs.
+- Worker arrives.
+- Worker submits a report.
+- A report needs clarification.
+- A report is verified.
+- A report is approved.
+- An incident is reported.
+- A supervisor escalates an issue.
+- A booking is completed.
+
+Customers receive notifications about their own bookings.
+
+Workers receive notifications about their assignments.
+
+Supervisors receive notifications about their assigned workers.
+
+Managers receive notifications about their supervisors.
+
+The CEO receives relevant high-level operational notifications.
+
+Do not pretend that external SMS or email notifications are active without a supported sending mechanism.
+
+27. CUSTOMER ACCOUNT AND PRIVACY
+
+Customers must be able to:
+
+- Register or book as guests.
+- View their bookings.
+- Track assignments.
+- View approved reports.
+- View clean uploaded photographs and documents.
+- Ask questions.
+- Contact the company.
+- View payment history.
+- Update permitted contact information.
+
+Customers must never access another customer's private information.
+
+28. SECURITY AND AUDIT REQUIREMENTS
+
+Implement:
+
+- Role-based access control.
+- Secure authentication.
+- Server-side permission checks.
+- Secure file storage.
+- Malware scanning.
+- File quarantine.
+- Download scanning.
+- Customer privacy.
+- Child-related privacy.
+- GPS access controls.
+- Staff audit logs.
+- Payment audit logs.
+- Report history.
+- Incident history.
+- Secure session management.
+- Protection against unauthorized access.
+- Data retention and deletion policies.
+
+Every important administrative action must be recorded.
+
+29. DATABASE AND BACKEND
+
+Create a properly structured database.
+
+Include records for:
+
+- Customers.
+- Customer accounts.
+- Services.
+- Service descriptions.
+- Packages.
+- Booking capacities.
+- Bookings.
+- Payments.
+- Workers.
+- Supervisors.
+- Managers.
+- Sales boss.
+- CEO.
+- Organizational relationships.
+- Job assignments.
+- Destinations.
+- GPS records.
+- Attendance.
+- Reports.
+- Uploaded files.
+- File scanning results.
+- Customer notifications.
+- Internal messages.
+- Calls and communication logs.
+- Incidents.
+- Escalations.
+- Approvals.
+- Audit logs.
+
+All records must be linked using unique identifiers.
+
+Use proper database relationships.
+
+Do not store sensitive information in publicly accessible frontend code.
+
+30. WEBSITE PAGES
+
+Build the following pages:
+
+PUBLIC WEBSITE:
+
+1. Home.
+2. About Us.
+3. Services.
+4. Individual Service Details.
+5. Booking Packages.
+6. Book a Service.
+7. Customer Registration.
+8. Customer Login.
+9. Secure Uploads.
+10. Payment.
+11. Booking Confirmation.
+12. Track Booking.
+13. NITUME AI Assistant.
+14. Contact Us.
+15. FAQs.
+16. Privacy Policy.
+17. Terms and Conditions.
+
+CUSTOMER DASHBOARD:
+
+1. My Bookings.
+2. Booking Details.
+3. Payment History.
+4. My Reports.
+5. Uploaded Documents.
+6. Notifications.
+7. Questions and Responses.
+8. Account Settings.
+
+WORKER DASHBOARD:
+
+1. My Assignments.
+2. Assignment Details.
+3. GPS Verification.
+4. Attendance.
+5. Submit Reports.
+6. Upload Evidence.
+7. Incident Reporting.
+8. Supervisor Details.
+9. Emergency Calling.
+10. Worker WhatsApp Support.
+11. Notifications.
+12. Communication History.
+
+SUPERVISOR DASHBOARD:
+
+1. Assigned Workers.
+2. Worker Assignments.
+3. GPS Monitoring.
+4. Attendance.
+5. Submitted Reports.
+6. Report Verification.
+7. Incidents.
+8. Worker Communication.
+9. Manager Details.
+10. Escalations.
+
+MANAGER DASHBOARD:
+
+1. Assigned Supervisors.
+2. Workers Overview.
+3. Operational Reports.
+4. Job Monitoring.
+5. GPS Monitoring.
+6. Performance.
+7. Incidents.
+8. Approvals.
+9. CEO Communication.
+
+SALES BOSS DASHBOARD:
+
+1. Customer Enquiries.
+2. Bookings.
+3. Sales Overview.
+4. Service Records.
+5. Customer Reports.
+6. Sales Performance.
+7. Notifications.
+8. Management Communication.
+
+CEO DASHBOARD:
+
+1. Company Overview.
+2. Managers.
+3. Supervisors.
+4. Workers.
+5. Sales Boss.
+6. Customers.
+7. Bookings.
+8. Payments.
+9. Job Assignments.
+10. Reports.
+11. GPS Monitoring.
+12. Incidents.
+13. Staff Performance.
+14. Revenue.
+15. Escalations.
+16. Audit Logs.
+
+ADMINISTRATOR DASHBOARD:
+Full platform management and secure configuration.
+
+31. FINAL QUALITY ASSURANCE
+
+Before declaring the website complete, test the entire platform.
+
+Test:
+
+- Customer registration.
+- Guest booking.
+- Service descriptions.
+- Package capacity.
+- Separate daily, weekly and monthly limits.
+- Payment submission.
+- Manual payment verification.
+- Duplicate transaction prevention.
+- Customer WhatsApp links.
+- Worker emergency calling.
+- Worker WhatsApp links.
+- Secure uploads.
+- Malware scanning.
+- File quarantine.
+- Customer report visibility.
+- Supervisor report visibility.
+- Manager report visibility.
+- Sales boss report visibility.
+- CEO report visibility.
+- GPS permission.
+- Destination verification.
+- Exact appointment time verification.
+- Late arrival detection.
+- Worker assignment.
+- Staff hierarchy.
+- Report clarification.
+- Incident escalation.
+- Google administrator login.
+- Role-based access.
+- Customer privacy.
+- Child-related privacy.
+- Mobile responsiveness.
+
+Do not mark features complete when they are only visual placeholders.
+
+32. FINAL DEVELOPMENT INSTRUCTION
+
+Build DIASPORA NITUME as a complete, production-oriented platform.
+
+Use the specified business numbers and branding consistently.
+
+Do not introduce external third-party APIs.
+
+Do not invent payment confirmations, GPS verification, file scanning or WhatsApp integrations.
+
+Ensure that all dashboards are connected to the same central database and that changes are reflected in real time or through reliable automatic refresh.
+
+Prioritize customer trust, worker accountability, management transparency, secure file handling and accurate field reporting.
+
+The finished platform must provide a complete operational experience from customer booking through payment, worker assignment, field execution, reporting, verification and final customer delivery.
+
+Do not remove or simplify any of these requirements without explicit authorization from the owner.
